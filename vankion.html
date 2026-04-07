@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vankion — Defense Solutions & Consulting</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+  <script src="https://unpkg.com/@phosphor-icons/web@2.1.1/src/index.js"></script>
+
+  <style>
+    :root {
+      --navy: #071a28;
+      --dark: #040f1a;
+      --gold: #C9A84C;
+      --white: #FFFFFF;
+      --gray: #8A93A0;
+      --fh: 'Barlow Condensed', sans-serif;
+      --fb: 'Inter', sans-serif;
+      --tr: 0.3s ease;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: var(--fb); background: var(--dark); color: var(--white); -webkit-font-smoothing: antialiased; }
+    a { text-decoration: none; color: inherit; }
+    img { max-width: 100%; display: block; }
+    ::-webkit-scrollbar { width: 5px; }
+    ::-webkit-scrollbar-track { background: var(--dark); }
+    ::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 3px; }
+
+    /* ── DEV BANNER ── */
+    #dev-banner {
+      position: fixed; top: 0; left: 0; width: 100%; z-index: 9999;
+      background: var(--gold);
+      display: flex; align-items: center; justify-content: center; gap: 12px;
+      padding: 8px 48px;
+      font-family: var(--fh); font-size: 12px; font-weight: 600;
+      letter-spacing: 0.14em; text-transform: uppercase; color: var(--dark);
+      transition: transform 0.3s ease;
+    }
+    #dev-banner.hidden { transform: translateY(-100%); }
+    #dev-banner a { color: var(--dark); text-decoration: underline; text-underline-offset: 3px; }
+    #dev-banner .close-btn {
+      position: absolute; right: 20px;
+      background: none; border: none; cursor: pointer;
+      color: var(--dark); opacity: 0.5; font-size: 20px; line-height: 1;
+    }
+    #dev-banner .close-btn:hover { opacity: 1; }
+
+    /* ── HERO ── */
+    #hero {
+      min-height: 100vh;
+      background:
+        linear-gradient(to bottom, rgba(4,15,26,0.88) 0%, rgba(4,15,26,0.65) 50%, rgba(4,15,26,0.95) 100%),
+        url('main_image.jpg') center/cover no-repeat;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      text-align: center;
+      padding: 140px 40px 100px;
+      position: relative;
+    }
+
+    #hero img.logo {
+      height: 240px; width: auto;
+      margin: 0 auto 16px;
+      filter: brightness(0) invert(1);
+    }
+
+    #hero .brand-tagline {
+      font-family: var(--fh); font-size: 16px; font-weight: 600;
+      letter-spacing: 0.22em; text-transform: uppercase;
+      margin-bottom: 40px;
+      color: var(--white);
+    }
+    #hero .brand-tagline span { color: var(--gold); }
+
+    #hero h1 {
+      font-family: var(--fh);
+      font-size: clamp(32px, 4.5vw, 58px);
+      font-weight: 800;
+      text-transform: uppercase;
+      line-height: 1.08;
+      letter-spacing: 0.02em;
+      color: var(--white);
+      margin-bottom: 24px;
+      max-width: 820px;
+    }
+
+    #hero p {
+      font-size: 16px; font-weight: 300;
+      color: rgba(255,255,255,0.6);
+      line-height: 1.8; max-width: 580px;
+      margin-bottom: 44px;
+    }
+
+    .hero-btns { display: flex; gap: 14px; flex-wrap: wrap; justify-content: center; }
+
+    .btn {
+      font-family: var(--fh); font-size: 12px; font-weight: 700;
+      letter-spacing: 0.18em; text-transform: uppercase;
+      background: var(--gold); color: var(--dark);
+      padding: 14px 38px;
+      border: 2px solid var(--gold);
+      display: inline-block;
+      transition: all var(--tr); cursor: pointer;
+    }
+    .btn:hover { background: transparent; color: var(--gold); }
+    .btn.outline { background: transparent; color: var(--white); border-color: rgba(255,255,255,0.35); }
+    .btn.outline:hover { border-color: var(--gold); color: var(--gold); }
+
+    /* ── CAPABILITIES STRIP ── */
+    #cap-strip {
+      background: var(--navy);
+      border-top: 1px solid rgba(201,168,76,0.15);
+      border-bottom: 1px solid rgba(201,168,76,0.15);
+      display: flex; flex-wrap: wrap;
+    }
+    .cap-item {
+      flex: 1; min-width: 150px;
+      padding: 26px 16px;
+      display: flex; flex-direction: column; align-items: center; gap: 9px;
+      border-right: 1px solid rgba(255,255,255,0.05);
+      transition: background var(--tr);
+      text-align: center;
+    }
+    .cap-item:last-child { border-right: none; }
+    .cap-item:hover { background: rgba(201,168,76,0.06); }
+    .cap-item i { font-size: 24px; color: var(--gold); }
+    .cap-item span {
+      font-family: var(--fh); font-size: 11px; font-weight: 600;
+      letter-spacing: 0.12em; text-transform: uppercase;
+      color: rgba(255,255,255,0.6);
+    }
+
+    /* ── SECTIONS BASE ── */
+    .section {
+      padding: 90px 40px;
+      border-top: 1px solid rgba(201,168,76,0.12);
+    }
+    .section.dark { background: var(--dark); }
+    .section.navy { background: var(--navy); }
+    .inner { max-width: 1100px; margin: 0 auto; }
+
+    .eyebrow {
+      font-family: var(--fh); font-size: 11px; font-weight: 600;
+      letter-spacing: 0.28em; text-transform: uppercase;
+      color: var(--gold); display: block; margin-bottom: 14px;
+    }
+    .sec-title {
+      font-family: var(--fh); font-size: clamp(26px, 3vw, 40px);
+      font-weight: 700; text-transform: uppercase;
+      color: var(--white); line-height: 1.1; margin-bottom: 20px;
+    }
+    .sec-desc {
+      font-size: 15px; font-weight: 300;
+      color: rgba(255,255,255,0.55);
+      line-height: 1.85; max-width: 640px;
+    }
+
+    /* ── ABOUT ── */
+    #nosotros .sec-desc + .sec-desc { margin-top: 14px; }
+
+    /* ── SECTORS ── */
+    #sectores .sec-desc { margin-bottom: 44px; }
+    .sectors-grid {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 2px;
+    }
+    .sector-card {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(201,168,76,0.1);
+      padding: 32px 24px;
+      transition: all var(--tr);
+      position: relative; overflow: hidden;
+    }
+    .sector-card::after {
+      content: '';
+      position: absolute; bottom: 0; left: 0; width: 100%; height: 2px;
+      background: var(--gold);
+      transform: scaleX(0); transform-origin: left; transition: transform var(--tr);
+    }
+    .sector-card:hover { border-color: rgba(201,168,76,0.3); transform: translateY(-4px); }
+    .sector-card:hover::after { transform: scaleX(1); }
+    .sector-card i { font-size: 28px; color: var(--gold); margin-bottom: 14px; display: block; }
+    .sector-card h3 {
+      font-family: var(--fh); font-size: 17px; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.05em;
+      color: var(--white); margin: 0;
+    }
+
+    /* ── CAPACIDADES ── */
+    #capacidades .cap-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px;
+      margin-top: 48px;
+    }
+    .cap-card {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(201,168,76,0.08);
+      padding: 34px 28px;
+      position: relative; overflow: hidden;
+      transition: all var(--tr);
+    }
+    .cap-card::before {
+      content: '';
+      position: absolute; top: 0; left: 0; width: 3px; height: 0;
+      background: var(--gold); transition: height var(--tr);
+    }
+    .cap-card:hover { background: rgba(201,168,76,0.04); }
+    .cap-card:hover::before { height: 100%; }
+    .cap-card i { font-size: 26px; color: var(--gold); margin-bottom: 16px; display: block; }
+    .cap-card h3 {
+      font-family: var(--fh); font-size: 17px; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.04em;
+      color: var(--white); margin-bottom: 10px;
+    }
+    .cap-card p {
+      font-size: 13px; color: rgba(255,255,255,0.45); line-height: 1.75; margin: 0;
+    }
+
+    /* ── CONTACTO ── */
+    #contacto { text-align: center; }
+    #contacto .sec-title { margin-bottom: 10px; }
+    #contacto .sec-desc { margin: 0 auto 48px; }
+
+    .contact-cards {
+      display: flex; flex-wrap: wrap; justify-content: center; gap: 24px;
+      max-width: 780px; margin: 0 auto;
+    }
+    .contact-card {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(201,168,76,0.15);
+      padding: 32px 36px;
+      display: flex; flex-direction: column; align-items: center; gap: 12px;
+      min-width: 220px; flex: 1;
+      transition: all var(--tr);
+    }
+    .contact-card:hover { border-color: rgba(201,168,76,0.4); background: rgba(201,168,76,0.04); }
+    .contact-card i { font-size: 30px; color: var(--gold); }
+    .contact-card .cc-label {
+      font-family: var(--fh); font-size: 10px; font-weight: 600;
+      letter-spacing: 0.22em; text-transform: uppercase;
+      color: rgba(255,255,255,0.35);
+    }
+    .contact-card .cc-value {
+      font-size: 14px; font-weight: 400;
+      color: var(--white); line-height: 1.6; text-align: center;
+    }
+    .contact-card a.cc-value { transition: color var(--tr); }
+    .contact-card a.cc-value:hover { color: var(--gold); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--dark);
+      border-top: 1px solid rgba(201,168,76,0.1);
+      padding: 24px 40px;
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 12px;
+    }
+    footer img { height: 72px; width: auto; filter: brightness(0) invert(1); opacity: 0.85; }
+    footer .copy { font-size: 11px; color: rgba(255,255,255,0.18); letter-spacing: 0.05em; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      .sectors-grid { grid-template-columns: repeat(2, 1fr); }
+      #capacidades .cap-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 600px) {
+      #hero h1 { font-size: 30px; }
+      .sectors-grid, #capacidades .cap-grid { grid-template-columns: 1fr; }
+      footer { justify-content: center; text-align: center; }
+      #dev-banner { padding: 8px 44px 8px 14px; font-size: 10px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ── Banner desarrollo ── -->
+  <div id="dev-banner">
+    <span>Sitio en desarrollo &nbsp;·&nbsp; Estamos operativos —
+      <a href="mailto:contacto@vankion.cl">contacto@vankion.cl</a>
+    </span>
+    <button class="close-btn" onclick="document.getElementById('dev-banner').classList.add('hidden')" aria-label="Cerrar">×</button>
+  </div>
+
+  <!-- ── HERO ── -->
+  <section id="hero">
+    <img class="logo" src="1@2x-8.png" alt="Vankion" />
+    <p class="brand-tagline">Defense Solutions &amp; <span>Consulting</span></p>
+    <h1>Soluciones de Defensa Global<br>para Chile y Latinoamérica</h1>
+    <p>Representamos e implementamos soluciones vanguardistas de defensa para las fuerzas armadas, fuerzas del orden, seguridad privada y empresas. Consultoría estratégica y soporte continuo.</p>
+    <div class="hero-btns">
+      <a href="#capacidades" class="btn">Explorar Opciones</a>
+      <a href="#contacto" class="btn outline">Contacto</a>
+    </div>
+  </section>
+
+  <!-- ── STRIP DE ÍCONOS ── -->
+  <div id="cap-strip">
+    <div class="cap-item"><i class="ph ph-medal-military"></i><span>Fuerzas Armadas</span></div>
+    <div class="cap-item"><i class="ph ph-siren"></i><span>Fuerzas del Orden</span></div>
+    <div class="cap-item"><i class="ph ph-shield-check"></i><span>Seguridad Privada</span></div>
+    <div class="cap-item"><i class="ph ph-gear-six"></i><span>Consultoría Técnica</span></div>
+    <div class="cap-item"><i class="ph ph-hard-hat"></i><span>Minería e Industria</span></div>
+    <div class="cap-item"><i class="ph ph-globe-hemisphere-west"></i><span>Alcance Global</span></div>
+  </div>
+
+  <!-- ── SOBRE VANKION ── -->
+  <section id="nosotros" class="section navy">
+    <div class="inner">
+      <span class="eyebrow">Sobre Vankion</span>
+      <h2 class="sec-title">Conectando la Industria de Defensa<br>Global con Chile y Latinoamérica</h2>
+      <p class="sec-desc">Somos una empresa especializada en la representación, consultoría e implementación de tecnologías vanguardistas de defensa y seguridad. Colaboramos directamente con los principales fabricantes internacionales para llevar sus soluciones a las instituciones de defensa del país.</p>
+      <p class="sec-desc" style="margin-top:14px;">Combinamos experiencia operacional con conocimiento técnico, garantizando implementaciones exitosas, capacitación completa y soporte continuo en cada proyecto. Buscamos ofrecer soluciones en defensa de calidad, testeadas en terreno y certificadas.</p>
+    </div>
+  </section>
+
+  <!-- ── SECTORES ── -->
+  <section id="sectores" class="section dark">
+    <div class="inner">
+      <span class="eyebrow">Sectores</span>
+      <h2 class="sec-title">Sectores que Servimos</h2>
+      <p class="sec-desc">Atendemos a los principales sectores de defensa y seguridad con soluciones a medida para cada necesidad operacional.</p>
+      <div class="sectors-grid" style="margin-top:44px;">
+        <div class="sector-card">
+          <i class="ph ph-medal-military"></i>
+          <h3>Fuerzas Armadas</h3>
+        </div>
+        <div class="sector-card">
+          <i class="ph ph-siren"></i>
+          <h3>Fuerzas del Orden</h3>
+        </div>
+        <div class="sector-card">
+          <i class="ph ph-shield-check"></i>
+          <h3>Seguridad Privada</h3>
+        </div>
+        <div class="sector-card">
+          <i class="ph ph-hard-hat"></i>
+          <h3>Minería e Industria</h3>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── CAPACIDADES ── -->
+  <section id="capacidades" class="section navy">
+    <div class="inner">
+      <span class="eyebrow">Capacidades</span>
+      <h2 class="sec-title">Productos · Áreas de Servicio</h2>
+      <div class="cap-grid">
+        <div class="cap-card">
+          <i class="ph ph-globe-hemisphere-west"></i>
+          <h3>Representaciones</h3>
+          <p>Apoyo a empresas internacionales para introducir sus productos y servicios en Chile y Latinoamérica.</p>
+        </div>
+        <div class="cap-card">
+          <i class="ph ph-drone"></i>
+          <h3>Drones</h3>
+          <p>Soluciones de drones y sistemas anti-drones para operaciones de defensa y seguridad.</p>
+        </div>
+        <div class="cap-card">
+          <i class="ph ph-buildings"></i>
+          <h3>Protección de Infraestructura</h3>
+          <p>Proyectos de blindaje estructural a medida con materiales certificados bajo norma NIJ 0108.01 y STANAG 4569.</p>
+        </div>
+        <div class="cap-card">
+          <i class="ph ph-shield-star"></i>
+          <h3>Equipamiento Corporal</h3>
+          <p>Chalecos antibalas NIJ 0101.06 y NIJ 0101.04, con Decreto 867.</p>
+        </div>
+        <div class="cap-card">
+          <i class="ph ph-backpack"></i>
+          <h3>Accesorios</h3>
+          <p>Equipamiento de primer nivel para operaciones tácticas y de seguridad.</p>
+        </div>
+        <div class="cap-card">
+          <i class="ph ph-chart-line-up"></i>
+          <h3>Consultoría Estratégica</h3>
+          <p>Evaluación de situación y oportunidad, gestión de proyectos de implementación institucional de extremo a extremo.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── CONTACTO ── -->
+  <section id="contacto" class="section dark">
+    <div class="inner">
+      <span class="eyebrow">Contacto</span>
+      <h2 class="sec-title">Hablemos de su Requerimiento</h2>
+      <p class="sec-desc">Estamos disponibles para consultas, cotizaciones y reuniones. Contáctenos directamente por cualquiera de estos canales.</p>
+      <div class="contact-cards">
+        <div class="contact-card">
+          <i class="ph ph-envelope"></i>
+          <span class="cc-label">Correo</span>
+          <a href="mailto:contacto@vankion.cl" class="cc-value">contacto@vankion.cl</a>
+          <a href="mailto:thor@vankion.cl" class="cc-value">thor@vankion.cl</a>
+        </div>
+        <div class="contact-card">
+          <i class="ph ph-phone"></i>
+          <span class="cc-label">Teléfono</span>
+          <a href="tel:+56999391595" class="cc-value">+569 9 9391595</a>
+        </div>
+        <div class="contact-card">
+          <i class="ph ph-map-pin"></i>
+          <span class="cc-label">Dirección</span>
+          <span class="cc-value">Av. La Dehesa 1822, Of. 705<br>Santiago, Chile</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── FOOTER ── -->
+  <footer>
+    <img src="1@2x-8.png" alt="Vankion" onerror="this.style.display='none'" />
+    <span class="copy">© 2026 Vankion · Defense Solutions & Consulting</span>
+  </footer>
+
+
+</body>
+</html>
